@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDoList 测试</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">ToDoList 测试</div>
+      <div class="topbar-right">
+        <div id="summary" class="chip">运行中…</div>
+      </div>
+    </header>
+    <main class="content">
+      <section class="progress">
+        <div id="testResults" class="status"></div>
+      </section>
+
+      <section class="composer">
+        <input id="taskInput" class="input" type="text" placeholder="输入待办事项…">
+        <input id="dueInput" class="input" type="date">
+        <select id="priorityInput" class="select">
+          <option value="none">优先级</option>
+          <option value="low">低</option>
+          <option value="medium">中</option>
+          <option value="high">高</option>
+        </select>
+        <input id="tagsInput" class="input" type="text" placeholder="标签，使用逗号分隔">
+        <button id="addBtn" class="primary">添加</button>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters">
+          <button class="tab active" data-filter="all">全部</button>
+          <button class="tab" data-filter="active">未完成</button>
+          <button class="tab" data-filter="completed">已完成</button>
+        </div>
+        <div class="sorts">
+          <select id="sortSelect" class="select">
+            <option value="created">按创建时间</option>
+            <option value="due">按截止日期</option>
+            <option value="priority">按优先级</option>
+            <option value="title">按标题</option>
+          </select>
+        </div>
+        <div class="bulk">
+          <button id="completeAllBtn" class="secondary">全部完成</button>
+          <button id="clearCompletedBtn" class="secondary">清除已完成</button>
+          <input id="searchInput" class="search" type="search" placeholder="搜索任务">
+        </div>
+      </section>
+
+      <ul id="taskList" class="list"></ul>
+    </main>
+    <footer class="footer">
+      <div id="statusText" class="status"></div>
+    </footer>
+  </div>
+  <script>
+    try { localStorage.removeItem("todolist_state"); } catch(e) {}
+  </script>
+  <script src="assets/app.js"></script>
+  <script src="assets/tests.js"></script>
+</body>
+<!-- *** End of File -->
